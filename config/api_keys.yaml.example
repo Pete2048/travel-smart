@@ -1,0 +1,12 @@
+# API Key 配置示例
+# 复制此文件为 api_keys.yaml，填入真实 Key
+
+amap:
+  key: "your_amap_web_api_key_here"
+  js_key: "your_amap_js_api_key_here"
+
+llm:
+  provider: "minimax"
+  api_key: "your_minimax_api_key_here"
+  base_url: "https://api.minimaxi.com"
+  model: "MiniMax-Text-01"
