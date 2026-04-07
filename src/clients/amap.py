@@ -40,7 +40,7 @@ class AmapClient:
         Returns: {"lng": 116.463, "lat": 39.923, "province": "...", "city": "...", "district": "..."}
         """
         params = {"address": address, "city": city}
-        data = self._get("geocode/geocode", params)
+        data = self._get("geocode/geo", params)
         if data.get("geocodes"):
             g = data["geocodes"][0]
             return {

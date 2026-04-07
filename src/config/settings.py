@@ -30,12 +30,13 @@ LLM_CONFIG = {
     "provider": os.getenv("LLM_PROVIDER", "minimax"),
     "api_key": os.getenv("MINIMAX_API_KEY", "") or load_api_keys().get("llm", {}).get("api_key", ""),
     "base_url": os.getenv("LLM_BASE_URL", "https://api.minimaxi.com"),
-    "model": os.getenv("LLM_MODEL", "MiniMax-Text-01"),
+    "model": os.getenv("LLM_MODEL", "MiniMax-M2.7-highspeed"),
 }
 
 # ---- 评分权重配置 ----
+# ---- 评分权重配置 ----
 SCORING_WEIGHTS = {
-    "highway": {"distance": 0.4, "rating": 0.3, "price": 0.1, "detour": 0.2},
-    "hotel": {"distance": 0.2, "rating": 0.3, "price": 0.3, "next_day": 0.2},
-    "taxi": {"distance": 0.5, "rating": 0.2, "price": 0.1, "next_day": 0.2},
+    "highway": {"distance": 0.35, "rating": 0.35, "price": 0.0, "detour": 0.30},
+    "hotel": {"distance": 0.20, "rating": 0.20, "price": 0.30, "next_day": 0.30},
+    "taxi": {"distance": 0.40, "rating": 0.20, "price": 0.10, "detour": 0.30},
 }

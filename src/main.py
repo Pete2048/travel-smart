@@ -3,9 +3,13 @@
 TravelSmart 主入口
 """
 import sys
+import io
 import argparse
 from pathlib import Path
 from loguru import logger
+
+# 强制 stdout 为 UTF-8（解决 Windows GBK 终端 emoji 打印失败）
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 # 添加项目路径
 sys.path.insert(0, str(Path(__file__).parent.parent))

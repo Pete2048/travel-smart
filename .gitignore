@@ -1,0 +1,25 @@
+# Keys & Secrets
+.env
+*.yaml
+!config/api_keys.yaml.example
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp

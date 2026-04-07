@@ -1,102 +1,93 @@
 # TravelSmart - 智能出行决策助手
 
-自驾途中的「第二大脑」。遇到堵车不知该不该下高速？临时找住宿不知道哪最合适？景点太堵不知道在哪打车？告诉 TravelSmart，它给你一个带理由的最优推荐。
+> 自驾途中的「第二大脑」——不只告诉你哪里近，而是告诉你**综合最优的决策点在哪里、为什么**。
 
-## 核心场景
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-1. **高速堵车 → 最佳下高速出口推荐**：离当前最近、餐饮/景点评分最高的出口
-2. **途中临时找住宿**：支持次日行程、价格、停车场等多因素决策
-3. **景点拥堵 → 最佳打车点推荐**：距目的地最近、最易停车的打车点
+## ✨ 核心功能
 
-## 技术栈
+| 场景 | 说明 |
+|------|------|
+| 🚗 **高速出口推荐** | 堵车时，推荐哪个出口下去「有好吃的 + 绕行不远 + 值得停」 |
+| 🏨 **途中住宿推荐** | 临时找地方住，综合考虑「停车场 + 价格 + 次日行程顺路」 |
+| 🚕 **景点打车点推荐** | 景点太堵，告诉你该在哪里停车打车最省事 |
 
-- **LLM**：MiniMax / GLM（决策+自然语言生成）
-- **地图数据**：高德地图 Web API
-- **POI 数据**：高德地图 Web API（餐饮/酒店/景点）
-- **框架**：Python + OpenClaw Agent
+**一句话定位**：TravelSmart 是「自带决策能力的地图」——把距离、评分、绕行代价放在一起给你打分推荐。
 
-## 快速开始
+## 🎯 解决的问题
 
-### 前置依赖
+> 开车出去玩，高速上发现前面堵死了，心想不如先下高速找个地方吃饭。结果随便选了个出口下去，离出口 10km 才有镇子，绕了一大圈还找不到好吃的。
 
-1. **高德地图 Key**：https://lbs.amap.com/（个人免费申请）
-2. **Python 3.10+**
-3. **MiniMax API Key**（用于 LLM 推理）
+导航只给你路线，不给你决策建议。TravelSmart 把「**导航的距离**」+「**点评的评分**」+「**绕行代价**」放在一起，给你一个综合最优解。
 
-### 安装
+## 🛠 快速开始
+
+### 1. 安装依赖
 
 ```bash
-git clone https://github.com/yourname/travel-smart.git
-cd travel-smart
 pip install -r requirements.txt
 ```
 
-### 配置
-
-创建 `config/api_keys.yaml`：
-
-```yaml
-amap:
-  key: "your_amap_web_api_key"
-  js_key: "your_amap_js_api_key"
-
-llm:
-  provider: "minimax"
-  api_key: "your_minimax_api_key"
-  base_url: "https://api.minimaxi.com"
-  model: "MiniMax-Text-01"
-```
-
-### 运行
+### 2. 配置高德 Key
 
 ```bash
-# 场景一：高速出口推荐
-python src/main.py --scene highway --highway G4 --km 100 --destination 北京
-
-# 场景二：住宿推荐
-python src/main.py --scene hotel --location "北京朝阳区" --budget 300 --people 2
-
-# 场景三：打车点推荐
-python src/main.py --scene taxi --location "故宫博物院" --destination "天安门广场"
+cp .env.example .env
+# 编辑 .env，填入 AMAP_KEY
 ```
 
-### 交互模式（飞书对话）
+> 高德地图 Key 免费申请：[https://lbs.amap.com/](https://lbs.amap.com/)
 
-集成到 OpenClaw 大管家，通过飞书直接对话使用。
+### 3. 运行
 
-## 项目结构
+```bash
+python src/main.py --scene highway --highway G4 --lng 116.397 --lat 39.909 --destination 北京
+```
+
+### 4. 打开演示页面
+
+```bash
+python server.py
+# 访问 http://localhost:5188
+```
+
+## 📁 项目结构
 
 ```
 travel-smart/
-├── docs/
-│   └── PRD.md              # 产品需求文档
 ├── src/
-│   ├── __init__.py
-│   ├── main.py             # 主入口
-│   ├── config/
-│   │   └── settings.py     # 配置管理
-│   ├── agents/
-│   │   ├── router.py       # LLM 路由 Agent
-│   │   └── formatter.py    # 结果格式化
-│   ├── clients/
-│   │   ├── amap.py         # 高德地图 API 封装
-│   │   └── poi.py          # POI 数据客户端
-│   ├── scoring/
-│   │   └── engine.py        # 评分引擎
-│   └── scenes/
-│       ├── highway.py      # 高速出口场景
-│       ├── hotel.py        # 住宿推荐场景
-│       └── taxi.py         # 打车点场景
-├── tests/
-├── config/
-│   └── api_keys.yaml.example  # 配置示例
+│   ├── main.py              # CLI 入口
+│   ├── agents/              # Agent（路由、格式化）
+│   ├── clients/             # 高德 API 客户端
+│   ├── config/             # 配置（Key 从环境变量读取）
+│   ├── scenes/             # 三大场景实现
+│   └── scoring/            # 多因子评分引擎
+├── server.py               # Flask API 服务（含演示页面）
+├── demo.html               # 演示页面 HTML
+├── .env.example            # 环境变量示例
 └── requirements.txt
 ```
 
-## 开源协议
+## 📊 评分算法
+
+各场景采用多因子加权评分：
+
+| 场景 | 距离 | 评分 | 绕行 | 价格 | 次日顺路 |
+|------|:----:|:----:|:----:|:----:|:--------:|
+| 高速出口 | 35% | 35% | 30% | — | — |
+| 途中住宿 | 20% | 20% | — | 30% | 30% |
+| 打车点 | 40% | 20% | 30% | 10% | — |
+
+## 🔑 API Key 申请
+
+| 服务 | 申请地址 | 费用 |
+|------|---------|------|
+| 高德地图 Web API | https://lbs.amap.com/ | 免费（5000次/日） |
+| MiniMax LLM（可选） | https://platform.minimaxi.com | Max-极速版 ¥199/月 |
+
+## 🤝 开源协议
 
 MIT License
 
-## 讨论
+## 贡献
 
-产品设计讨论、功能需求、bug 反馈，欢迎提 Issue。
+欢迎提交 Issue 和 Pull Request！
